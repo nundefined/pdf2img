@@ -11,30 +11,23 @@ PDF 파일의 각 페이지를 이미지 파일로 변환하는 TypeScript 기�
 - Node.js `>= 20`
 - npm
 
-## Install
+## Run From Source
 
-### Global (npm)
-
-```bash
-npm install -g pdf2img
-```
-
-### Local (project)
+현재 npm 레지스트리 설치 방식은 지원하지 않습니다.
+아래 방식으로 저장소를 클론한 뒤 로컬에서 실행하세요.
 
 ```bash
-npm install pdf2img
-```
-
-실행:
-
-```bash
-npx pdf2img ./sample.pdf
+git clone git@github.com:nundefined/pdf2img.git
+cd pdf2img
+npm ci
+npm run build
+node dist/index.js --help
 ```
 
 ## Usage
 
 ```bash
-pdf2img [options] <input.pdf>
+node dist/index.js [options] <input.pdf>
 ```
 
 ### Options
@@ -57,25 +50,25 @@ pdf2img [options] <input.pdf>
 ### 전체 페이지 PNG 변환
 
 ```bash
-pdf2img ./docs/input.pdf
+node dist/index.js ./docs/input.pdf
 ```
 
 ### 특정 페이지 + JPEG + 품질 설정
 
 ```bash
-pdf2img ./docs/input.pdf --pages "1-3,7" --format jpeg --quality 70
+node dist/index.js ./docs/input.pdf --pages "1-3,7" --format jpeg --quality 70
 ```
 
 ### 출력 디렉터리/파일명 지정
 
 ```bash
-pdf2img ./docs/input.pdf --out-dir ./out/images --prefix report
+node dist/index.js ./docs/input.pdf --out-dir ./out/images --prefix report
 ```
 
 ### JSON 결과 받기
 
 ```bash
-pdf2img ./docs/input.pdf --json
+node dist/index.js ./docs/input.pdf --json
 ```
 
 예시 응답:
@@ -106,7 +99,7 @@ pdf2img ./docs/input.pdf --json
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run typecheck
 npm test
 npm run build
