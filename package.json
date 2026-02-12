@@ -1,0 +1,30 @@
+{
+  "name": "pdf2img",
+  "version": "0.1.0",
+  "description": "Convert each page of a PDF into image files",
+  "type": "module",
+  "bin": {
+    "pdf2img": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --target node20 --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.67",
+    "commander": "^12.1.0",
+    "p-limit": "^6.2.0",
+    "pdfjs-dist": "^5.4.296"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
