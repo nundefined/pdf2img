@@ -35,7 +35,7 @@ node dist/index.js [options] <input.pdf>
 | Option | Description | Default |
 | --- | --- | --- |
 | `--out-dir <path>` | 출력 디렉터리 | `./<input-name>` |
-| `--format <png|jpeg|webp>` | 출력 포맷 | `png` |
+| `--format <png\|jpeg\|webp>` | 출력 포맷 | `png` |
 | `--dpi <number>` | 렌더링 DPI | `150` |
 | `--quality <1-100>` | `jpeg/webp` 품질 | `85` |
 | `--pages <spec>` | 페이지 범위 (`"1-3,5,8"`) | 전체 페이지 |
